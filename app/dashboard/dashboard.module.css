@@ -1,0 +1,179 @@
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.logoutBtn {
+  padding: 8px 16px;
+  background-color: transparent;
+  color: #dc2626;
+  border: 1px solid #dc2626;
+  border-radius: 6px;
+}
+
+.logoutBtn:hover {
+  background-color: #fee2e2;
+}
+
+.balance {
+  background-color: #2563eb;
+  color: white;
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 30px;
+}
+
+.balance h2 {
+  margin: 0;
+  font-size: 16px;
+  opacity: 0.9;
+}
+
+.amount {
+  font-size: 36px;
+  font-weight: bold;
+  margin: 10px 0 0;
+}
+
+.transferSection {
+  background-color: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  margin-bottom: 30px;
+}
+
+.transferForm {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.inputGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.inputGroup label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #666;
+}
+
+.inputGroup input {
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 16px;
+}
+
+.error {
+  padding: 12px;
+  background-color: #fee2e2;
+  border: 1px solid #fecaca;
+  border-radius: 6px;
+  color: #dc2626;
+  margin: 20px 0;
+}
+
+.success {
+  padding: 12px;
+  background-color: #ecfdf5;
+  border: 1px solid #bbf7d0;
+  border-radius: 6px;
+  color: #065f46;
+  margin: 20px 0;
+}
+
+.transactions {
+  background-color: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.noTransactions {
+  text-align: center;
+  color: #666;
+  padding: 40px 0;
+}
+
+.transactionList {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.transaction {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px;
+  border: 1px solid #eee;
+  border-radius: 6px;
+}
+
+.txInfo {
+  flex: 1;
+}
+
+.txDescription {
+  margin: 0;
+  font-weight: 500;
+}
+
+.txDate {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: #666;
+}
+
+.txAmount {
+  font-weight: 600;
+  margin: 0;
+}
+
+.loadMore {
+  width: 100%;
+  padding: 12px;
+  background-color: transparent;
+  color: #2563eb;
+  border: 1px solid #2563eb;
+  border-radius: 6px;
+  margin-top: 20px;
+}
+
+.loadMore:hover {
+  background-color: #eff6ff;
+}
+
+button {
+  padding: 12px;
+  background-color: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+button:hover {
+  background-color: #1d4ed8;
+}
+
+button:disabled {
+  background-color: #93c5fd;
+  cursor: not-allowed;
+}

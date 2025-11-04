@@ -1,0 +1,155 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../app/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum OrderStatus {
+  created
+  pending
+  processing
+  paid
+  failed
+  refunded
+}
+
+enum PaymentProvider {
+  stripe
+  upi
+  wallet
+}
+
+enum PaymentType {
+  pay      // pay to merchant
+  transfer // transfer to another user
+  topup    // add money to wallet
+  withdraw // withdraw to bank
+}
+
+model User {
+  id            String    @id @default(cuid())
+  name          String
+  email         String?   @unique
+  phone         String    @unique
+  upiId         String?   @unique // like username@bankname
+  walletBalance Decimal   @default(0) @db.Decimal(10, 2)
+  isVerified    Boolean   @default(false)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  
+  // Relations
+  sentOrders     Order[]  @relation("SenderOrders")
+  receivedOrders Order[]  @relation("ReceiverOrders")
+  otps          OTP[]
+  sessions      Session[]
+
+  @@index([phone])
+  }
+
+  model RateLimit {
+    id        String   @id @default(cuid())
+    ip        String
+    path      String
+    createdAt DateTime @default(now())
+
+    @@index([ip, path, createdAt])
+}
+
+model OTP {
+  id        String   @id @default(cuid())
+  code      String   // Hashed OTP code
+  type      String   // "phone_verify", "transfer", etc
+  expiresAt DateTime
+  attempts  Int      @default(0)
+  verified  Boolean  @default(false)
+  
+  // Relations
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  token     String   @unique // JWT token hash
+  expiresAt DateTime
+  
+  // Relations
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  
+  createdAt DateTime @default(now())
+  lastActive DateTime @default(now())
+
+  @@index([userId])
+  @@index([token])
+  @@index([expiresAt])
+}
+
+model Order {
+  id          String          @id @default(cuid())
+  amount      Decimal         @db.Decimal(10, 2)
+  currency    String          @default("INR")
+  status      OrderStatus     @default(created)
+  provider    PaymentProvider @default(stripe)
+  type        PaymentType    @default(pay)
+  extId       String?         @unique
+  description String?
+  
+  // Relations for P2P transfers
+  senderId    String?
+  receiverId  String?
+  sender      User?          @relation("SenderOrders", fields: [senderId], references: [id])
+  receiver    User?          @relation("ReceiverOrders", fields: [receiverId], references: [id])
+
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+
+  @@index([createdAt])
+  @@index([senderId])
+  @@index([receiverId])
+}
+
+model RequestLog {
+  id         String   @id @default(cuid())
+  method     String
+  path       String
+  ip         String
+  userAgent  String
+  userId     String?
+  duration   Int      // in milliseconds
+  statusCode Int
+  error      String?
+  createdAt  DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([path])
+  @@index([statusCode])
+  @@index([userId])
+}
+
+model SecurityAlert {
+  id          String   @id @default(cuid())
+  type        String   // e.g., "suspicious_login", "payment_fraud", etc.
+  severity    String   // "low", "medium", "high", "critical"
+  description String
+  metadata    Json?    // Additional alert data
+  resolved    Boolean  @default(false)
+  userId      String?
+  createdAt   DateTime @default(now())
+  resolvedAt  DateTime?
+
+  @@index([type])
+  @@index([severity])
+  @@index([userId])
+  @@index([createdAt])
+}

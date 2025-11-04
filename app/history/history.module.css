@@ -1,0 +1,154 @@
+.container {
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 20px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.balance {
+  font-size: 18px;
+  font-weight: 600;
+  color: #1e40af;
+}
+
+.filters {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.filters select,
+.filters input {
+  padding: 8px 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.transactions {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.transaction {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px;
+  background-color: white;
+  border: 1px solid #eee;
+  border-radius: 8px;
+  transition: background-color 0.2s;
+}
+
+.transaction:hover {
+  background-color: #f8fafc;
+}
+
+.txInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.txType {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.txDescription {
+  font-weight: 500;
+  color: #334155;
+}
+
+.txDate {
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+.txAmount {
+  text-align: right;
+}
+
+.amount {
+  font-weight: 600;
+  font-size: 16px;
+  color: #ef4444;
+}
+
+.amount.positive {
+  color: #22c55e;
+}
+
+.status {
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 12px;
+  text-transform: capitalize;
+}
+
+.status.paid {
+  background-color: #dcfce7;
+  color: #16a34a;
+}
+
+.status.failed {
+  background-color: #fee2e2;
+  color: #dc2626;
+}
+
+.status.pending,
+.status.processing {
+  background-color: #fef3c7;
+  color: #d97706;
+}
+
+.error {
+  padding: 12px;
+  background-color: #fee2e2;
+  border: 1px solid #fecaca;
+  border-radius: 6px;
+  color: #dc2626;
+  margin: 20px 0;
+}
+
+.loading {
+  text-align: center;
+  padding: 20px;
+  color: #64748b;
+}
+
+.loadMore {
+  padding: 12px;
+  background-color: #f1f5f9;
+  color: #475569;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  width: 100%;
+}
+
+.loadMore:hover {
+  background-color: #e2e8f0;
+}
+
+.empty {
+  text-align: center;
+  padding: 40px;
+  color: #64748b;
+  background-color: #f8fafc;
+  border-radius: 8px;
+  border: 1px dashed #e2e8f0;
+}
