@@ -1,8 +1,9 @@
-import { NextRequest, NextResponse } from 'next/server';
-import { PrismaClient } from '@/app/generated/prisma';
-import * as crypto from 'crypto';
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
 
-const prisma = new PrismaClient();
+import { NextRequest, NextResponse } from 'next/server';
+import * as crypto from 'crypto';
+import { prisma } from '@/lib/db';
 
 // Generate a 6-digit OTP
 function generateOTP(): string {

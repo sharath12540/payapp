@@ -1,5 +1,4 @@
-import { PrismaClient } from '@prisma/client';
-const prisma = new PrismaClient();
+import { prisma } from './db';
 import { createHash, randomBytes } from 'crypto';
 
 // Constants for OTP configuration

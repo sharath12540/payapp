@@ -1,9 +1,10 @@
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
+
 import { NextRequest, NextResponse } from 'next/server';
-import { PrismaClient } from '../../../../../app/generated/prisma';
 import * as crypto from 'crypto';
 import * as jwt from 'jsonwebtoken';
-
-const prisma = new PrismaClient();
+import { prisma } from '@/lib/db';
 const JWT_SECRET = process.env.JWT_SECRET || 'your-secret-key';
 
 // Hash OTP for verification

@@ -22,7 +22,7 @@ export async function verifyAuth(req: NextRequest): Promise<AuthPayload> {
       userId: decoded.userId,
       phone: decoded.phone
     };
-  } catch (err) {
+  } catch {
     return { error: 'Invalid token' };
   }
 }

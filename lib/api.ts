@@ -1,9 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
-import { PrismaClient } from '@prisma/client';
 import { validateSession } from './session';
-
-const prisma = new PrismaClient();
+import { prisma } from './db';
 
 export interface RequestMetadata {
   method: string;

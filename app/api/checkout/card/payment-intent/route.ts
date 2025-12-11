@@ -1,11 +1,13 @@
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
+
 import { NextRequest, NextResponse } from 'next/server';
 import Stripe from 'stripe';
-import { PrismaClient } from '@prisma/client';
 import { validateApiRequest } from '@/lib/api';
 import { checkDailyLimit } from '@/lib/limits';
 import { z } from 'zod';
+import { prisma } from '@/lib/db';
 
-const prisma = new PrismaClient();
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || '');
 
 const paymentSchema = z.object({

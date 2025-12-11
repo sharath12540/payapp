@@ -45,11 +45,18 @@
   background-color: white;
   border: 1px solid #eee;
   border-radius: 8px;
-  transition: background-color 0.2s;
+  transition: all 0.3s ease;
+  transform: translateY(0);
 }
 
 .transaction:hover {
   background-color: #f8fafc;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.transaction:active {
+  transform: translateY(0) scale(0.99);
 }
 
 .txInfo {

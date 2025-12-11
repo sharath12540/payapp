@@ -1,8 +1,6 @@
 import { randomBytes, createHash } from 'crypto';
 import { NextRequest } from 'next/server';
-import { PrismaClient } from '@prisma/client';
-
-const prisma = new PrismaClient();
+import { prisma } from './db';
 
 // Constants
 const SESSION_DURATION = 24 * 60 * 60 * 1000; // 24 hours in milliseconds

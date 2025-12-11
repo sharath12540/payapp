@@ -36,7 +36,7 @@ async function testOTP() {
     console.log('OTP Record:', otpRecord);
 
     // Send SMS
-    const message = `Your PayApp verification code is: ${otp}. Valid for 10 minutes. DO NOT share with anyone.`;
+    const message = `Your ZapPay verification code is: ${otp}. Valid for 10 minutes. DO NOT share with anyone.`;
     const smsResult = await sendSMS(phone, message);
     
     console.log('SMS Result:', smsResult);

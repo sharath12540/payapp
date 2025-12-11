@@ -46,7 +46,7 @@ This project uses Prisma with a PostgreSQL database. Below are quick steps to ge
 Create or update the project root `.env` with a DATABASE_URL pointing to your local Postgres. Example used in this repo:
 
 ```properties
-DATABASE_URL="postgresql://postgres:password@localhost:5432/payapp?schema=public"
+DATABASE_URL="postgresql://postgres:password@localhost:5432/zappay?schema=public"
 ```
 
 2) Start Postgres (macOS / Homebrew)
@@ -66,7 +66,7 @@ You can use `psql`:
 ```bash
 /opt/homebrew/opt/postgresql@14/bin/psql -d postgres -c "CREATE ROLE postgres WITH LOGIN PASSWORD 'password';"
 /opt/homebrew/opt/postgresql@14/bin/psql -d postgres -c "ALTER ROLE postgres WITH SUPERUSER;"
-/opt/homebrew/opt/postgresql@14/bin/psql -d postgres -c "CREATE DATABASE payapp OWNER postgres;"
+/opt/homebrew/opt/postgresql@14/bin/psql -d postgres -c "CREATE DATABASE zappay OWNER postgres;"
 ```
 
 4) Run Prisma migrate and generate the client

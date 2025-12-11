@@ -39,7 +39,7 @@
   margin: 20px 0;
 }
 
-button {
+.button {
   padding: 12px;
   background-color: #2563eb;
   color: white;
@@ -48,19 +48,48 @@ button {
   font-size: 16px;
   font-weight: 500;
   cursor: pointer;
-  transition: background-color 0.2s;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  transform: translateY(0);
 }
 
-button:hover {
+.button:hover {
   background-color: #1d4ed8;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
 }
 
-button:disabled {
+.button:active {
+  transform: translateY(0) scale(0.98);
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.2);
+}
+
+.button:disabled {
   background-color: #93c5fd;
   cursor: not-allowed;
+  transform: none;
 }
 
-button.secondary {
+.button::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.button:active::before {
+  width: 300px;
+  height: 300px;
+}
+
+.button.secondary {
   background-color: transparent;
   color: #2563eb;
   border: 1px solid #2563eb;
@@ -68,4 +97,9 @@ button.secondary {
 
 button.secondary:hover {
   background-color: #eff6ff;
+  transform: translateY(-2px);
+}
+
+button.secondary:active {
+  transform: translateY(0) scale(0.98);
 }

@@ -1,10 +1,12 @@
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
+
 import { NextRequest, NextResponse } from 'next/server';
-import { PrismaClient } from '@prisma/client';
 import { validateApiRequest } from '@/lib/api';
 import { checkDailyLimit } from '@/lib/limits';
 import { z } from 'zod';
-
-const prisma = new PrismaClient();
+import { prisma } from '@/lib/db';
+import { PrismaClient } from '@prisma/client';
 
 const transferSchema = z.object({
   fromPhone: z.string().min(1, 'Sender phone is required'),

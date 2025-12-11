@@ -40,3 +40,30 @@ a {
     color-scheme: dark;
   }
 }
+
+/* Global button animations */
+@keyframes ripple {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+@keyframes bounce-in {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1.02);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Apply subtle entrance animation to all interactive elements */
+button, a, input {
+  animation: bounce-in 0.3s ease-out;
+}

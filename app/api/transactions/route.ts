@@ -1,8 +1,9 @@
-import { NextRequest, NextResponse } from 'next/server';
-import { PrismaClient } from '@prisma/client';
-import { verifyAuth } from '@/lib/auth';
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
 
-const prisma = new PrismaClient();
+import { NextRequest, NextResponse } from 'next/server';
+import { verifyAuth } from '@/lib/auth';
+import { prisma } from '@/lib/db';
 
 export async function GET(req: NextRequest) {
   try {
